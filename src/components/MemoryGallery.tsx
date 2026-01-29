@@ -59,10 +59,19 @@ export default function MemoryGallery() {
 
   return (
     <section className="py-20 px-6 relative">
-      <div className="max-w-6xl mx-auto">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-10 right-20 w-64 h-64 bg-pink-200/20 rounded-full filter blur-3xl animate-float-gentle"></div>
+        <div className="absolute bottom-10 left-20 w-64 h-64 bg-purple-200/20 rounded-full filter blur-3xl animate-float-gentle" style={{ animationDelay: '2s' }}></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16">
-          <Camera className="w-12 h-12 text-pink-400 mx-auto mb-4" />
-          <h2 className="text-5xl font-serif text-purple-600 mb-4">Our Beautiful Memories</h2>
+          <div className="flex justify-center mb-4">
+            <Camera className="w-12 h-12 text-pink-400 animate-glow-pulse" />
+          </div>
+          <h2 className="text-5xl font-serif bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+            Our Beautiful Memories
+          </h2>
           <p className="text-lg text-gray-600 italic">Moments frozen in time, forever in my heart</p>
         </div>
 
@@ -71,25 +80,32 @@ export default function MemoryGallery() {
             <div
               key={index}
               data-index={index}
-              className={`memory-card group relative overflow-hidden rounded-3xl shadow-xl transition-all duration-700 transform ${
+              className={`memory-card group relative overflow-hidden rounded-3xl transition-all duration-700 transform ${
                 visibleCards[index] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
             >
-              <div className="aspect-square overflow-hidden bg-white">
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-pink-400 via-purple-400 to-pink-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+
+              <div className="relative aspect-square overflow-hidden bg-white rounded-3xl shadow-xl">
                 <img
                   src={memory.url}
                   alt={memory.caption}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-pink-500/0 via-transparent to-pink-500/0 group-hover:from-pink-500/10 group-hover:to-purple-500/10 transition-all duration-300"></div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-pink-900/80 via-purple-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-pink-900/90 via-purple-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end p-6">
                 <p className="text-white text-lg font-light transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                   {memory.caption}
                 </p>
               </div>
-              <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-3 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+
+              <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md rounded-full p-3 shadow-xl opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-110">
                 <Camera className="w-5 h-5 text-pink-500" />
               </div>
+
+              <div className="absolute bottom-4 left-4 w-12 h-12 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 opacity-0 group-hover:opacity-40 transition-opacity duration-300 filter blur-2xl"></div>
             </div>
           ))}
         </div>

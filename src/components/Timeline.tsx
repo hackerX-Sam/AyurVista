@@ -62,15 +62,22 @@ export default function Timeline() {
   }, []);
 
   return (
-    <section className="py-20 px-6 bg-gradient-to-b from-transparent via-white/50 to-transparent">
-      <div className="max-w-4xl mx-auto">
+    <section className="py-20 px-6 bg-gradient-to-b from-transparent via-white/30 to-transparent relative">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-1/4 left-0 w-96 h-96 bg-pink-200/15 rounded-full filter blur-3xl animate-float-gentle"></div>
+        <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-purple-200/15 rounded-full filter blur-3xl animate-float-gentle" style={{ animationDelay: '3s' }}></div>
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-serif text-purple-600 mb-4">Our Love Story</h2>
-          <p className="text-lg text-gray-600 italic">The journey of us</p>
+          <h2 className="text-5xl font-serif bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+            Our Love Story
+          </h2>
+          <p className="text-lg text-gray-600 italic">The journey of us, beautifully unfolding</p>
         </div>
 
         <div className="relative">
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-pink-300 via-purple-300 to-pink-300"></div>
+          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-pink-300 via-purple-300 to-pink-300 shadow-lg shadow-pink-300/50"></div>
 
           {timelineEvents.map((event, index) => {
             const Icon = event.icon;
@@ -87,7 +94,7 @@ export default function Timeline() {
                 <div className={`flex items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                   <div className={`w-full md:w-5/12 ${isLeft ? 'md:text-right md:pr-12' : 'md:pl-12'}`}>
                     <div
-                      className={`bg-white rounded-2xl p-8 shadow-xl transform transition-all duration-700 hover:scale-105 ${
+                      className={`bg-white/80 backdrop-blur-md rounded-2xl p-8 border border-pink-200/50 shadow-2xl transform transition-all duration-700 hover:shadow-2xl hover:shadow-pink-300/50 hover:scale-105 ${
                         visibleItems[index]
                           ? 'translate-x-0'
                           : isLeft
@@ -96,15 +103,15 @@ export default function Timeline() {
                       }`}
                     >
                       <div className={`flex items-center gap-3 mb-3 ${isLeft ? 'md:justify-end' : ''}`}>
-                        <Icon className={`w-6 h-6 text-${event.color}-500`} />
-                        <h3 className="text-2xl font-semibold text-gray-800">{event.title}</h3>
+                        <Icon className={`w-6 h-6 text-${event.color}-500 animate-glow-pulse`} />
+                        <h3 className="text-2xl font-semibold bg-gradient-to-r from-gray-800 to-gray-700 bg-clip-text text-transparent">{event.title}</h3>
                       </div>
-                      <p className={`text-sm text-${event.color}-500 font-medium mb-3`}>{event.date}</p>
+                      <p className={`text-sm text-${event.color}-600 font-medium mb-3`}>{event.date}</p>
                       <p className="text-gray-600 leading-relaxed">{event.description}</p>
                     </div>
                   </div>
 
-                  <div className="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center shadow-lg z-10">
+                  <div className="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center shadow-xl z-10 animate-glow-pulse">
                     <Icon className="w-6 h-6 text-white" />
                   </div>
 

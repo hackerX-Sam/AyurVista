@@ -45,33 +45,53 @@ export default function HeartfeltMessage() {
 
   return (
     <section id="heartfelt-message" className="py-20 px-6 relative">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-gradient-to-br from-pink-50 to-purple-50 rounded-3xl p-12 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-pink-200 rounded-full filter blur-3xl opacity-30 animate-pulse-slow"></div>
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-200 rounded-full filter blur-3xl opacity-30 animate-pulse-slow" style={{ animationDelay: '1s' }}></div>
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute -top-40 left-1/2 w-96 h-96 bg-pink-300/20 rounded-full filter blur-3xl transform -translate-x-1/2 animate-float-rotate"></div>
+        <div className="absolute -bottom-40 left-1/2 w-96 h-96 bg-purple-300/20 rounded-full filter blur-3xl transform -translate-x-1/2 animate-float-gentle" style={{ animationDelay: '2s' }}></div>
+      </div>
 
-          <div className="relative z-10">
-            <div className="flex justify-center mb-8">
-              <Heart className="w-16 h-16 text-pink-400 fill-pink-300 animate-heartbeat" />
-            </div>
+      <div className="max-w-4xl mx-auto relative z-10">
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400 rounded-3xl opacity-20 blur-xl animate-glow-pulse"></div>
 
-            <h2 className="text-4xl md:text-5xl font-serif text-center text-purple-600 mb-8">
-              A Message from My Heart
-            </h2>
+          <div className="bg-gradient-to-br from-white/90 via-pink-50/80 to-purple-50/80 backdrop-blur-xl rounded-3xl p-12 shadow-2xl relative overflow-hidden border border-pink-200/30">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-pink-200/40 rounded-full filter blur-3xl animate-pulse-slow"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-200/40 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '1s' }}></div>
 
-            <div className="prose prose-lg max-w-none">
-              <p className="text-gray-700 text-lg md:text-xl leading-relaxed text-center font-light">
-                {displayedText}
-                <span className="inline-block w-0.5 h-6 bg-pink-400 animate-blink ml-1"></span>
-              </p>
-            </div>
+            <div className="relative z-10">
+              <div className="flex justify-center mb-8 relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-pink-400/0 via-pink-400/40 to-pink-400/0 filter blur-2xl rounded-full"></div>
+                <Heart className="w-16 h-16 text-pink-400 fill-pink-300 animate-heartbeat animate-glow-pulse relative" />
+              </div>
 
-            <div className="mt-12 text-center">
-              <p className="text-2xl text-pink-500 font-serif italic">Forever yours,</p>
-              <div className="mt-4 flex justify-center gap-2">
-                <Heart className="w-6 h-6 text-pink-400 fill-pink-300" />
-                <Heart className="w-6 h-6 text-purple-400 fill-purple-300" />
-                <Heart className="w-6 h-6 text-pink-400 fill-pink-300" />
+              <h2 className="text-4xl md:text-5xl font-serif text-center bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-8">
+                A Message from My Heart
+              </h2>
+
+              <div className="prose prose-lg max-w-none">
+                <p className="text-gray-700 text-lg md:text-xl leading-relaxed text-center font-light">
+                  {displayedText}
+                  <span className="inline-block w-0.5 h-6 bg-pink-400 animate-blink ml-1"></span>
+                </p>
+              </div>
+
+              <div className="mt-12 text-center">
+                <div className="inline-block relative">
+                  <p className="text-2xl text-pink-500 font-serif italic">Forever yours,</p>
+                  <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-pink-400 to-transparent animate-glow-border"></div>
+                </div>
+
+                <div className="mt-8 flex justify-center gap-3">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="relative">
+                      <Heart
+                        className="w-6 h-6 text-pink-400 fill-pink-300 animate-heartbeat"
+                        style={{ animationDelay: `${i * 0.2}s` }}
+                      />
+                      <div className="absolute inset-0 bg-pink-400/20 rounded-full filter blur-sm -z-10"></div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
