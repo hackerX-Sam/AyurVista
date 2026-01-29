@@ -1,54 +1,68 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-  font-family: 'Poppins', sans-serif;
+@layer utilities {
+  .animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  .animate-float-up {
+    animation: floatUp linear infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce 2s infinite;
+  }
+
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  .animate-explode-heart {
+    animation: explodeHeart 2s ease-out forwards;
+  }
+
+  .animate-explode-confetti {
+    animation: explodeConfetti 3s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
 }
 
-.font-serif {
-  font-family: 'Playfair Display', serif;
-}
-
-body {
-  @apply bg-gradient-to-br from-pink-50 via-purple-50 to-peach-50;
-  overflow-x: hidden;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-pink-100;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gradient-to-b from-pink-400 to-purple-400 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gradient-to-b from-pink-500 to-purple-500;
-}
-
-@keyframes float {
+@keyframes heartbeat {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
   }
   50% {
-    transform: translateY(-20px) rotate(5deg);
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.05);
   }
 }
 
-@keyframes float-up {
+@keyframes floatUp {
   0% {
     transform: translateY(0) rotate(0deg);
-    opacity: 0.6;
+    opacity: 0;
   }
-  50% {
-    opacity: 0.8;
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
   }
   100% {
     transform: translateY(-100vh) rotate(360deg);
@@ -56,148 +70,65 @@ body {
   }
 }
 
-@keyframes gradient {
+@keyframes blink {
   0%, 100% {
-    background-position: 0% 50%;
+    opacity: 1;
   }
   50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes fade-in {
-  from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes bounce-slow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes flicker {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-}
-
-@keyframes confetti {
+@keyframes explodeHeart {
   0% {
-    transform: translateY(0) rotate(0deg);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  50% {
     opacity: 1;
   }
   100% {
-    transform: translateY(100vh) rotate(720deg);
+    transform: translate(
+      calc(-50% + (var(--random-x, 0) * 200px)),
+      calc(-50% + (var(--random-y, 0) * -200px))
+    ) scale(1.5);
     opacity: 0;
   }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+@keyframes explodeConfetti {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(-50% + (var(--random-x, 0) * 300px)),
+      calc(-50% + (var(--random-y, 0) * 300px))
+    ) rotate(720deg);
+    opacity: 0;
+  }
 }
 
-.animate-float-up {
-  animation: float-up linear infinite;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient 3s ease infinite;
+html {
+  scroll-behavior: smooth;
 }
 
-.animate-fade-in {
-  animation: fade-in 1s ease-out forwards;
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out forwards;
-}
-
-.animate-bounce-slow {
-  animation: bounce-slow 2s ease-in-out infinite;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 20s linear infinite;
-}
-
-.animate-flicker {
-  animation: flicker 1.5s ease-in-out infinite;
-}
-
-.animate-confetti {
-  animation: confetti 3s ease-out forwards;
-}
-
-.bg-lavender-50 {
-  background-color: #f5f3ff;
-}
-
-.from-lavender-50 {
-  --tw-gradient-from: #f5f3ff;
-}
-
-.via-lavender-50 {
-  --tw-gradient-via: #f5f3ff;
-}
-
-.to-lavender-50 {
-  --tw-gradient-to: #f5f3ff;
-}
-
-.bg-peach-50 {
-  background-color: #fff5f0;
-}
-
-.from-peach-50 {
-  --tw-gradient-from: #fff5f0;
-}
-
-.via-peach-50 {
-  --tw-gradient-via: #fff5f0;
-}
-
-.to-peach-50 {
-  --tw-gradient-to: #fff5f0;
-}
-
-.from-peach-100 {
-  --tw-gradient-from: #ffe8dc;
-}
-
-.to-peach-100 {
-  --tw-gradient-to: #ffe8dc;
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
 }

@@ -1,39 +1,30 @@
-import { useEffect, useState } from 'react';
-import IntroSection from './components/IntroSection';
-import HeroSection from './components/HeroSection';
-import MessageSection from './components/MessageSection';
-import WhySpecialSection from './components/WhySpecialSection';
-import QuotesSection from './components/QuotesSection';
-import CakeSection from './components/CakeSection';
-import EndingSection from './components/EndingSection';
-import FloatingParticles from './components/FloatingParticles';
-import MusicPlayer from './components/MusicPlayer';
+import { useState, useEffect } from 'react';
+import Hero from './components/Hero';
+import MemoryGallery from './components/MemoryGallery';
+import Timeline from './components/Timeline';
+import HeartfeltMessage from './components/HeartfeltMessage';
+import SurpriseButton from './components/SurpriseButton';
+import FloatingHearts from './components/FloatingHearts';
+import ClosingMessage from './components/ClosingMessage';
 
 function App() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowIntro(false);
-    }, 5000);
-
-    return () => clearTimeout(timer);
+    setTimeout(() => setShowContent(true), 100);
   }, []);
 
   return (
-    <div className="relative overflow-x-hidden">
-      <FloatingParticles />
-      <MusicPlayer />
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100 overflow-x-hidden">
+      <FloatingHearts />
 
-      {showIntro && <IntroSection />}
-
-      <div className={`transition-opacity duration-1000 ${showIntro ? 'opacity-0' : 'opacity-100'}`}>
-        <HeroSection />
-        <MessageSection />
-        <WhySpecialSection />
-        <QuotesSection />
-        <CakeSection />
-        <EndingSection />
+      <div className={`transition-opacity duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
+        <Hero />
+        <MemoryGallery />
+        <Timeline />
+        <HeartfeltMessage />
+        <SurpriseButton />
+        <ClosingMessage />
       </div>
     </div>
   );
